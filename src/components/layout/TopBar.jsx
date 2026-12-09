@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ME } from '../../data/portfolioData';
 
-export function TopBar({ artboardId = 'home' }) {
+export function TopBar() {
   const { theme, setTheme, lang, setLang, t } = useApp();
 
   const tbStyle = {
@@ -51,7 +51,7 @@ export function TopBar({ artboardId = 'home' }) {
   };
 
   return (
-    <header style={tbStyle}>
+    <header className="site-topbar" style={tbStyle}>
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         <div
           style={{
@@ -71,14 +71,10 @@ export function TopBar({ artboardId = 'home' }) {
           {ME.initials}
         </div>
         <span style={{ color: "var(--fg)" }}>{ME.name} · Portfolio</span>
-        {artboardId && (
-          <span style={{ color: "var(--fg-dim)", marginLeft: 4 }} className="screen-indicator">
-            · {artboardId}
-          </span>
-        )}
+
       </div>
 
-      <nav style={{ display: "flex", alignItems: "center" }} aria-label="Main navigation">
+      <nav style={{ display: "flex", alignItems: "center" }} aria-label={lang === "pl" ? "Nawigacja główna" : "Main navigation"}>
         <a style={linkStyle} href="#work">{t("nav_work")}</a>
         <a style={linkStyle} href="#skills">{t("nav_skills")}</a>
         <a style={linkStyle} href="#about">{t("nav_about")}</a>

@@ -4,80 +4,6 @@ import { DETAILS } from '../../data/projectDetails';
 import { TagChip } from '../common/TagChip';
 import { DetailNotFound } from './DetailNotFound';
 
-function Figure({ caption }) {
-  return (
-    <figure style={{ margin: "32px 0" }}>
-      <div style={{
-        height: 280, borderRadius: 8,
-        background: "repeating-linear-gradient(135deg, var(--placeholder-a) 0 12px, var(--placeholder-b) 12px 24px)",
-        display: "grid", placeItems: "center",
-        fontFamily: "var(--mono)", fontSize: 11, color: "var(--fg-dim)",
-        letterSpacing: "0.12em", textTransform: "uppercase",
-        border: "1px solid var(--border)",
-      }}>
-        diagram / screenshot
-      </div>
-      <figcaption style={{
-        marginTop: 12, fontFamily: "var(--mono)",
-        fontSize: 11, color: "var(--fg-dim)", letterSpacing: "0.04em",
-      }}>
-        Fig. — {caption}
-      </figcaption>
-    </figure>
-  );
-}
-
-function CodeBlock({ text, lang }) {
-  return (
-    <pre style={{
-      margin: "24px 0",
-      padding: "16px 18px",
-      background: "var(--bg-elev)",
-      border: "1px solid var(--border)",
-      borderRadius: 8,
-      fontFamily: "var(--mono)", fontSize: 12.5,
-      lineHeight: 1.55, color: "var(--fg)",
-      overflowX: "auto",
-      position: "relative",
-    }}>
-      <span style={{
-        position: "absolute", top: 8, right: 12,
-        fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.14em",
-        textTransform: "uppercase", color: "var(--fg-dim)",
-      }}>{lang}</span>
-      <code>{text}</code>
-    </pre>
-  );
-}
-
-function renderBlock(b, i) {
-  switch (b.kind) {
-    case "lead":
-      return <p key={i} style={{
-        fontSize: 22, lineHeight: 1.5, color: "var(--fg)",
-        letterSpacing: "-0.01em", margin: "8px 0 32px",
-        textWrap: "pretty",
-      }}>{b.text}</p>;
-    case "h2":
-      return <h2 key={i} style={{
-        fontFamily: "var(--display)",
-        fontSize: 32, fontWeight: 500, letterSpacing: "-0.02em",
-        margin: "56px 0 16px", color: "var(--fg)",
-      }}>{b.text}</h2>;
-    case "p":
-      return <p key={i} style={{
-        fontSize: 16, lineHeight: 1.65,
-        color: "var(--fg-dim)", margin: "0 0 18px",
-        maxWidth: 720, textWrap: "pretty",
-      }}>{b.text}</p>;
-    case "fig":
-      return <Figure key={i} caption={b.caption} />;
-    case "code":
-      return <CodeBlock key={i} text={b.text} lang={b.lang} />;
-    default: return null;
-  }
-}
-
 function MetaPair({ label, value }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -176,15 +102,15 @@ function DetailLinks({ project, vertical = false }) {
   );
 }
 
-export function DetailSplit({ projectId = "smakosz", onBack }) {
+export function DetailSplit({ projectId, onBack }) {
   const { lang } = useApp();
-  const detail = DETAILS[projectId];
+  const detail = Object.hasOwn(DETAILS, projectId) ? DETAILS[projectId] : null;
 
   if (!detail || !detail.project) {
     return <DetailNotFound projectId={projectId} onBack={onBack} />;
   }
 
-  const { project, blocks, meta } = detail;
+  const { project, context, contribution, decision } = detail;
 
   return (
     <>
@@ -201,10 +127,7 @@ export function DetailSplit({ projectId = "smakosz", onBack }) {
           display: "flex", flexDirection: "column", gap: 28,
         }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <MetaPair label="Role"     value={meta.role[lang]} />
-            <MetaPair label="Timeline" value={meta.timeline[lang]} />
-            <MetaPair label="Context"  value={meta.type[lang]} />
-            <MetaPair label="Scale"    value={meta.scale[lang]} />
+            <MetaPair label={lang === "pl" ? "Kontekst" : "Context"} value={context[lang]} />
           </div>
           <div>
             <div style={{
@@ -223,8 +146,11 @@ export function DetailSplit({ projectId = "smakosz", onBack }) {
             <DetailLinks project={project} vertical />
           </div>
         </aside>
-        <article style={{ paddingTop: 56 }}>
-          {blocks[lang].map(renderBlock)}
+        <article className="case-study">
+          <h2>{lang === "pl" ? "Mój wkład" : "My contribution"}</h2>
+          <p>{contribution[lang]}</p>
+          <h2>{lang === "pl" ? "Decyzja techniczna" : "Technical decision"}</h2>
+          <p>{decision[lang]}</p>
         </article>
       </div>
     </>

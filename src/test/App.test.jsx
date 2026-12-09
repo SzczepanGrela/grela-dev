@@ -13,7 +13,7 @@ describe('App component', () => {
     render(<App />);
 
     expect(screen.getAllByText(/SZCZEPAN GRELA/i).length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { name: /SmakoszWebApp/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
   });
 
@@ -28,7 +28,7 @@ describe('App component', () => {
     fireEvent.click(plBtn);
 
     // Polish content should appear
-    expect(screen.getByText(/SZUKAM PRACY/i)).toBeInTheDocument();
+    expect(screen.getByText(/JUNIOR SOFTWARE ENGINEER · SZUKAM PRACY/i)).toBeInTheDocument();
 
     // Switch back to English
     const enBtn = screen.getByRole('button', { name: /switch language to english/i });
@@ -57,11 +57,11 @@ describe('App component', () => {
 
     // Trigger hashchange to project detail
     act(() => {
-      window.location.hash = '#project-smakosz';
+      window.location.hash = '#project-movie-rag';
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
 
-    const matches = await screen.findAllByText(/Neural Collaborative Filtering/i);
+    const matches = await screen.findAllByText(/My contribution/i);
     expect(matches.length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: /← work/i })).toBeInTheDocument();
 
@@ -70,7 +70,7 @@ describe('App component', () => {
     fireEvent.click(backBtn);
 
     // Should return to home
-    expect(screen.getByRole('heading', { name: /SmakoszWebApp/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
   });
 
   it('renders 404 not-found view when navigating to an unknown project hash', async () => {
@@ -87,6 +87,6 @@ describe('App component', () => {
     const returnBtn = screen.getByRole('button', { name: /← back to projects/i });
     fireEvent.click(returnBtn);
 
-    expect(screen.getByRole('heading', { name: /SmakoszWebApp/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
   });
 });

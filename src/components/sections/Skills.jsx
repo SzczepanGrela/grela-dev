@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { SKILLS_RICH } from '../../data/portfolioData';
+import { SKILL_GROUPS, TAGS } from '../../data/portfolioData';
 import { useProjectFilter } from '../../hooks/useProjectFilter';
 import { SectionLabel } from '../layout/SectionLabel';
 
@@ -19,7 +19,7 @@ export function Skills() {
 
   return (
     <section id="skills" style={{ padding: "96px 64px", borderBottom: "1px solid var(--border)" }}>
-      <SectionLabel num="02" label={t("section_skills")} />
+      <SectionLabel label={t("section_skills")} />
 
       <h2 style={{
         fontFamily: "var(--display)",
@@ -43,22 +43,23 @@ export function Skills() {
         display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
         gap: 32
       }}>
-        {SKILLS_RICH.map((g, i) => (
-          <div key={i}>
+        {SKILL_GROUPS.map((g) => (
+          <div key={g.title.en}>
             <div style={{
               fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.12em",
               textTransform: "uppercase", color: "var(--accent)", marginBottom: 16,
             }}>
-              {g.group[lang]}
+              {g.title[lang]}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {g.items.map((it, j) => {
-                const isSelected = filter.active.has(it.tag);
+              {g.tags.map((tag) => {
+                const isSelected = filter.active.has(tag);
                 return (
                   <button
-                    key={j}
+                    key={tag}
                     type="button"
-                    onClick={() => handleTagClick(it.tag)}
+                    aria-pressed={isSelected}
+                    onClick={() => handleTagClick(tag)}
                     data-cursor="pointer"
                     style={{
                       padding: "5px 10px", borderRadius: 999, border: "1px solid",
@@ -69,7 +70,7 @@ export function Skills() {
                       transition: "all 0.15s"
                     }}
                   >
-                    {it.name}
+                    {TAGS[tag].label}
                   </button>
                 );
               })}
