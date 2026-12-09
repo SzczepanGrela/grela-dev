@@ -6,54 +6,29 @@ import { FilterSidebar } from '../filters/FilterSidebar';
 import { MosaicTile } from './MosaicTile';
 import { NoResults } from '../common/NoResults';
 
-export function ProjectMosaic({ wrapWithSidebar = true, ThumbComp = null, onOpenDetail }) {
+export function ProjectMosaic({ wrapWithSidebar = true, onOpenDetail }) {
   const { t } = useApp();
   const filter = useProjectFilter();
-
-  const SIZES = [
-    { col: 5, row: 2 }, // hero — wide & tall
-    { col: 3, row: 2 }, // tall
-    { col: 4, row: 1 },
-    { col: 4, row: 1 },
-    { col: 3, row: 1 },
-    { col: 5, row: 1 },
-    { col: 4, row: 1 },
-    { col: 4, row: 1 },
-  ];
-
-  const SIDEBAR_SIZES = [
-    { col: 4, row: 2 },
-    { col: 2, row: 2 },
-    { col: 3, row: 1 },
-    { col: 3, row: 1 },
-    { col: 2, row: 1 },
-    { col: 4, row: 1 },
-    { col: 3, row: 1 },
-    { col: 3, row: 1 },
-  ];
 
   const grid = (
     <div style={{ marginTop: wrapWithSidebar ? 0 : 32 }}>
       {filter.filtered.length === 0 ? (
         <NoResults />
       ) : (
-        <div style={{
+        <div className="project-grid" style={{
           display: "grid",
           gridTemplateColumns: wrapWithSidebar ? "repeat(6, 1fr)" : "repeat(8, 1fr)",
-          gridAutoRows: "220px",
+          gridAutoRows: "minmax(230px, auto)",
           gap: 12,
         }}>
           {filter.filtered.map((p, i) => {
-            const s = wrapWithSidebar
-              ? SIDEBAR_SIZES[i % SIDEBAR_SIZES.length]
-              : SIZES[i % SIZES.length];
+            const columns = wrapWithSidebar ? 6 : 8;
             return (
               <MosaicTile
                 key={p.id}
                 project={p}
-                size={s}
+                columns={i === 0 ? columns : columns / 2}
                 hero={i === 0}
-                ThumbComp={ThumbComp}
                 onOpenDetail={onOpenDetail}
               />
             );
@@ -65,7 +40,7 @@ export function ProjectMosaic({ wrapWithSidebar = true, ThumbComp = null, onOpen
 
   return (
     <section id="work" style={{ padding: "96px 64px", borderBottom: "1px solid var(--border)" }}>
-      <SectionLabel num="01" label={t("section_work")} />
+      <SectionLabel label={t("section_work")} />
       <h2 style={{
         fontFamily: "var(--display)",
         fontSize: "clamp(36px, 4.5vw, 64px)",

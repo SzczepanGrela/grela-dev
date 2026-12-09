@@ -45,3 +45,24 @@ npm run preview
 ## License
 
 MIT License. Designed and maintained by Szczepan Grela.
+
+## Build, browser checks and publishing
+
+Run `npm ci`, `npm run lint`, `npm test` and `npm run build`.
+For a local browser check, install Chromium and Firefox with
+`npx playwright install chromium firefox`, then run `npm run test:browser`.
+The browser check uses the compiled site on loopback.
+
+The **Portfolio** workflow qualifies the build on pull requests and on `main`.
+A manual run on `main` publishes that run's qualified asset bundle through the
+`production` GitHub environment. Set the environment variables
+`PAGES_PROJECT` and `CLOUDFLARE_ACCOUNT_ID` and the environment secret
+`CLOUDFLARE_API_TOKEN`. Use the intended existing Cloudflare Pages project or
+create a Direct Upload project with `main` as its production branch. Limit the
+token to Cloudflare Pages Edit for the selected account. The workflow checks the
+source SHA at `/revision.json` after publication.
+
+Verify the `.pages.dev` site before attaching any custom domain. Please keep
+existing mail records in place. After attaching `grela.dev`, check the home page,
+a project from its direct URL and `/revision.json` on the new domain. Previous
+production bundles can be restored in the Cloudflare Pages dashboard.

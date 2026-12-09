@@ -53,7 +53,6 @@ export function useProjectFilter() {
       const hay = [
         p.name,
         p.summary[lang] || '',
-        p.blurb[lang] || '',
         ...p.tags.map(tg => TAGS[tg]?.label || ''),
       ].join(' ').toLowerCase();
       return hay.includes(q);

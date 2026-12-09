@@ -6,19 +6,16 @@ import { Hero } from './components/sections/Hero';
 import { ProjectMosaic } from './components/sections/ProjectMosaic';
 import { Skills } from './components/sections/Skills';
 import { About } from './components/sections/About';
-import { Experience } from './components/sections/Experience';
 import { Contact } from './components/sections/Contact';
-import { ThumbStripes } from './components/common/ThumbStripes';
 import { DetailSplit } from './components/detail/DetailSplit';
 
 function Landing({ onOpenDetail }) {
   return (
     <main>
       <Hero />
-      <ProjectMosaic wrapWithSidebar={true} ThumbComp={ThumbStripes} onOpenDetail={onOpenDetail} />
+      <ProjectMosaic wrapWithSidebar={true} onOpenDetail={onOpenDetail} />
       <Skills />
       <About />
-      <Experience />
       <Contact />
     </main>
   );
@@ -27,7 +24,7 @@ function Landing({ onOpenDetail }) {
 function Page() {
   const { theme } = useApp();
   const [page, setPage] = useState('home');
-  const [projectId, setProjectId] = useState('smakosz');
+  const [projectId, setProjectId] = useState(null);
 
   useEffect(() => {
     const handleHash = () => {
@@ -61,9 +58,9 @@ function Page() {
 
   return (
     <div className="cv-root" data-theme={theme} data-screen-label={page === 'home' ? 'Landing' : `Project · ${projectId}`}>
-      <TopBar artboardId={page === 'home' ? 'home' : projectId} />
+      <TopBar />
       {page === 'home' && <Landing onOpenDetail={navigateToDetail} />}
-      {page === 'detail' && <DetailSplit projectId={projectId} onBack={navigateToHome} />}
+      {page === 'detail' && <main><DetailSplit projectId={projectId} onBack={navigateToHome} /></main>}
     </div>
   );
 }

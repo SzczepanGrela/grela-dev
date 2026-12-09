@@ -4,11 +4,9 @@ import { StatusPill } from '../common/StatusPill';
 import { TagChip } from '../common/TagChip';
 import { ProjectLinks } from '../common/ProjectLinks';
 
-export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
-  const { lang } = useApp();
+export function MosaicTile({ project, columns, hero, onOpenDetail }) {
+  const { lang, t } = useApp();
   const [hover, setHover] = useState(false);
-  const showThumb = !!ThumbComp && (hero || size.row === 2 || size.col >= 4);
-  const thumbHeight = hero ? 220 : (size.row === 2 ? 180 : 110);
 
   return (
     <article
@@ -20,17 +18,9 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
         }
       }}
       data-cursor="pointer"
-      tabIndex={0}
-      role="region"
-      aria-label={project.name}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.target.closest("a, button")) {
-          if (onOpenDetail) onOpenDetail(project.id);
-        }
-      }}
+      aria-labelledby={`card-${project.id}`}
       style={{
-        gridColumn: `span ${size.col}`,
-        gridRow: `span ${size.row}`,
+        gridColumn: `span ${columns}`,
         border: "1px solid var(--border)",
         borderRadius: 12,
         background: "var(--bg-elev)",
@@ -41,7 +31,6 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
         borderColor: hover ? "var(--accent)" : "var(--border)",
         display: "flex",
         flexDirection: "column",
-        outline: "none",
       }}
     >
       {/* Decorative striped layer for hero tile */}
@@ -65,10 +54,10 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
         <StatusPill status={project.status} />
       </div>
 
-      <h3 style={{
+      <h3 id={`card-${project.id}`} style={{
         position: "relative",
         fontFamily: "var(--display)",
-        fontSize: hero ? 40 : (size.row === 2 ? 26 : 22),
+        fontSize: hero ? 40 : 26,
         fontWeight: 500,
         letterSpacing: "-0.02em",
         lineHeight: 1.1,
@@ -78,12 +67,6 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
         {project.name}
       </h3>
 
-      {showThumb && (
-        <div style={{ position: "relative", marginBottom: 16 }}>
-          <ThumbComp project={project} height={thumbHeight} />
-        </div>
-      )}
-
       <p style={{
         position: "relative",
         margin: 0,
@@ -91,12 +74,8 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
         lineHeight: 1.6,
         color: "var(--fg-dim)",
         textWrap: "pretty",
-        display: "-webkit-box",
-        WebkitLineClamp: hero ? 5 : (size.row === 2 ? 6 : 2),
-        WebkitBoxOrient: "vertical",
-        overflow: "hidden",
       }}>
-        {hero ? project.summary[lang] : project.blurb[lang]}
+        {project.summary[lang]}
       </p>
 
       <div style={{ position: "relative", marginTop: "auto", paddingTop: 24, display: "flex", flexDirection: "column", gap: 16 }}>
@@ -108,7 +87,10 @@ export function MosaicTile({ project, size, hero, ThumbComp, onOpenDetail }) {
             </span>
           )}
         </div>
-        <ProjectLinks project={project} />
+        <div className="card-links">
+          <a className="cv-cta" href={`#project-${project.id}`}>{t("view_case")}</a>
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );

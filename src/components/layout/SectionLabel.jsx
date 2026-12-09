@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function SectionLabel({ num, label }) {
+export function SectionLabel({ label }) {
   return (
     <div
       style={{
@@ -14,7 +14,6 @@ export function SectionLabel({ num, label }) {
         color: "var(--fg-dim)",
       }}
     >
-      <span style={{ color: "var(--accent)" }}>{num}</span>
       <span style={{ width: 24, height: 1, background: "var(--border)" }} />
       <span style={{ color: "var(--fg)" }}>{label}</span>
     </div>
