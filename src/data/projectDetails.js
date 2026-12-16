@@ -37,4 +37,16 @@ export const DETAILS = {
       pl: "Użytkownicy mogą oglądać filmy bez konta. Aplikacja sprawdza Cloudflare Turnstile przed przyznaniem dostępu do odtwarzania, a brama kontroluje dostarczanie plików z prywatnego magazynu.",
     },
   },
+  "smakosz-web-app": {
+    project: PROJECTS.find(project => project.id === "smakosz-web-app"),
+    context: { en: "Engineering thesis and portfolio demo", pl: "Praca inżynierska i demo w portfolio" },
+    contribution: {
+      en: "I worked on the Blazor interface, the ASP.NET Core API and the deployment of the catalog on Coolify. PostgreSQL holds the catalog and Cloudflare R2 serves photos.",
+      pl: "Pracowałem nad interfejsem w Blazorze, API w ASP.NET Core i wdrożeniem katalogu na Coolify. Dane katalogu przechowuje PostgreSQL, a zdjęcia udostępnia Cloudflare R2.",
+    },
+    decision: {
+      en: "The public demo focuses on browsing, with accounts and write actions disabled. The thesis explored personalized recommendations with PyTorch and ONNX. Continuous GPU training on synthetic interactions offered little value for a public sample catalog.",
+      pl: "Publiczne demo służy do przeglądania katalogu. Konta i funkcje zapisu są wyłączone. W pracy inżynierskiej badaliśmy spersonalizowane rekomendacje z użyciem PyTorch i ONNX. Ciągły trening na GPU na sztucznych interakcjach wnosił niewiele do demonstracji katalogu.",
+    },
+  },
 };

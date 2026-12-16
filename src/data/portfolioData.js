@@ -121,6 +121,22 @@ export const PROJECTS = [
     },
     accent: "amber",
   },
+  {
+    id: "smakosz-web-app",
+    name: "Smakosz",
+    year: "2026",
+    status: "live",
+    summary: {
+      en: "A read-only demo of a restaurant and dish catalog for Poland’s Podkarpacie region. Browse sample listings, menus and photos without an account.",
+      pl: "Demonstracyjny katalog restauracji i dań z Podkarpacia. Przykładowe lokale, menu i zdjęcia można przeglądać bez konta.",
+    },
+    tags: ["csharp", "aspnet", "blazor", "postgres", "r2", "docker"],
+    links: {
+      live: "https://smakosz.grela.dev/",
+      repo: "https://github.com/SzczepanGrela/SmakoszWebApp",
+    },
+    accent: "lime",
+  },
 ];
 
 export const SKILL_GROUPS = [
