@@ -9,7 +9,7 @@ function renderWithProvider(ui) {
 }
 
 describe('Project filtering and faceted search', () => {
-  it('renders three featured projects initially', () => {
+  it('renders the featured projects initially', () => {
     renderWithProvider(
       <ProjectMosaic wrapWithSidebar={true} onOpenDetail={() => {}} />
     );
@@ -17,6 +17,7 @@ describe('Project filtering and faceted search', () => {
     expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Tic-Tac-Toe AI/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /NetFilmx/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Smakosz' })).toBeInTheDocument();
   });
 
   it('filters projects by text query', () => {

@@ -38,7 +38,7 @@ try {
       await page.goto(url);
       const projectCards = page.locator('#work article');
       await projectCards.last().waitFor();
-      assert.equal(await projectCards.count(), 3);
+      assert.equal(await projectCards.count(), 4);
       assert.equal(await page.locator('a[href="#"], a[href$="@example.com"]').count(), 0);
       await assertFits(page);
 
@@ -58,6 +58,15 @@ try {
       await page.reload();
       await page.getByRole('heading', { name: 'Mój wkład' }).waitFor();
       await assertFits(page);
+      await page.goto(url + '/#project-smakosz-web-app');
+      await page.getByRole('heading', { name: 'Smakosz', exact: true }).waitFor();
+      await page.getByText('Praca inżynierska i demo w portfolio').waitFor();
+      await page.locator('a[href="https://smakosz.grela.dev/"]').waitFor();
+      await page.locator('a[href="https://github.com/SzczepanGrela/SmakoszWebApp"]').waitFor();
+      await page.getByRole('button', { name: 'Switch language to English' }).click();
+      await page.getByText('Engineering thesis and portfolio demo').waitFor();
+      await assertFits(page);
+
       await page.goto(url + '/#project-unknown');
       await page.getByRole('heading', { name: /unknown/ }).waitFor();
       assert.deepEqual(errors, []);

@@ -121,6 +121,22 @@ export const PROJECTS = [
     },
     accent: "amber",
   },
+  {
+    id: "smakosz-web-app",
+    name: "Smakosz",
+    year: "2026",
+    status: "live",
+    summary: {
+      en: "A demo restaurant and dish catalog. Explore sample menus without an account, or sign up to save dishes and favorite restaurants.",
+      pl: "Demonstracyjny katalog restauracji i dań. Przeglądaj przykładowe menu bez konta lub załóż konto, by zapisywać dania i ulubione restauracje.",
+    },
+    tags: ["csharp", "aspnet", "blazor", "postgres", "r2", "docker"],
+    links: {
+      live: "https://smakosz.grela.dev/",
+      repo: "https://github.com/SzczepanGrela/SmakoszWebApp",
+    },
+    accent: "lime",
+  },
 ];
 
 export const SKILL_GROUPS = [
