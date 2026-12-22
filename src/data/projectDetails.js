@@ -45,8 +45,8 @@ export const DETAILS = {
       pl: "Pracowałem nad interfejsem w Blazorze, API w ASP.NET Core i wdrożeniem katalogu na Coolify. Dane katalogu przechowuje PostgreSQL, a zdjęcia udostępnia Cloudflare R2.",
     },
     decision: {
-      en: "The public demo focuses on browsing, with accounts and write actions disabled. The thesis explored personalized recommendations with PyTorch and ONNX. Continuous GPU training on synthetic interactions offered little value for a public sample catalog.",
-      pl: "Publiczne demo służy do przeglądania katalogu. Konta i funkcje zapisu są wyłączone. W pracy inżynierskiej badaliśmy spersonalizowane rekomendacje z użyciem PyTorch i ONNX. Ciągły trening na GPU na sztucznych interakcjach wnosił niewiele do demonstracji katalogu.",
+      en: "The public demo includes fuzzy search, restaurant menus and dish pages. An optional account lets you save dishes and favorite restaurants and enable email two-factor authentication. The thesis explored personalized recommendations with PyTorch and ONNX. Model training and personalized recommendations are disabled in this deployment.",
+      pl: "W publicznym demie można wyszukiwać z tolerancją literówek, przeglądać menu restauracji i otwierać strony dań. Konto pozwala zapisywać dania, dodawać restauracje do ulubionych i włączyć dwuetapowe logowanie przez e-mail. W pracy inżynierskiej badaliśmy spersonalizowane rekomendacje z użyciem PyTorch i ONNX. W demie trening modelu i spersonalizowane rekomendacje są wyłączone.",
     },
   },
 };
