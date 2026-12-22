@@ -127,8 +127,8 @@ export const PROJECTS = [
     year: "2026",
     status: "live",
     summary: {
-      en: "A read-only demo of a restaurant and dish catalog for Poland’s Podkarpacie region. Browse sample listings, menus and photos without an account.",
-      pl: "Demonstracyjny katalog restauracji i dań z Podkarpacia. Przykładowe lokale, menu i zdjęcia można przeglądać bez konta.",
+      en: "A demo restaurant and dish catalog. Explore sample menus without an account, or sign up to save dishes and favorite restaurants.",
+      pl: "Demonstracyjny katalog restauracji i dań. Przeglądaj przykładowe menu bez konta lub załóż konto, by zapisywać dania i ulubione restauracje.",
     },
     tags: ["csharp", "aspnet", "blazor", "postgres", "r2", "docker"],
     links: {
