@@ -53,6 +53,11 @@ For a local browser check, install Chromium and Firefox with
 `npx playwright install chromium firefox`, then run `npm run test:browser`.
 The browser check uses the compiled site on loopback.
 
+Run `npm run capture:previews` to refresh the previews from the public demos.
+The capture uses anonymous Chromium sessions and leaves the previous local
+image in place if a demo is unavailable. The manual portfolio workflow runs
+the same capture before building and testing its artifact.
+
 The **Portfolio** workflow qualifies the build on pull requests and on `main`.
 A manual run on `main` publishes that run's qualified asset bundle through the
 `production` GitHub environment. Set the environment variables

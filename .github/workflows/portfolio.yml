@@ -23,6 +23,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium firefox
+      - name: Refresh project previews
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run capture:previews
       - run: npm run build
       - run: npm run test:browser
       - name: Record source revision

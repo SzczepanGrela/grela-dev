@@ -79,6 +79,7 @@ export const PROJECTS = [
   {
     id: "movie-rag",
     name: "MovieRAG",
+    previewAlt: { en: "MovieRAG's homepage with a search field and suggested queries", pl: "Strona główna MovieRAG z wyszukiwarką i przykładowymi zapytaniami" },
     year: "2026",
     status: "live",
     summary: {
@@ -95,6 +96,7 @@ export const PROJECTS = [
   {
     id: "netfilmx",
     name: "NetFilmx",
+    previewAlt: { en: "The NetFilmx homepage featuring Tears of Steel and the film catalogue", pl: "Strona główna NetFilmx z wyróżnionym filmem Tears of Steel i katalogiem" },
     year: "2026",
     status: "live",
     summary: {
@@ -111,6 +113,7 @@ export const PROJECTS = [
   {
     id: "smakosz-web-app",
     name: "Smakosz",
+    previewAlt: { en: "Smakosz's homepage with dish search and popular categories", pl: "Strona główna Smakosza z wyszukiwarką dań i popularnymi kategoriami" },
     year: "2026",
     status: "live",
     summary: {
@@ -169,6 +172,7 @@ export const I18N = {
     filter_clear: "Clear filters",
     filter_active: "active",
     visit_site: "Open demo",
+    new_tab: "opens in a new tab",
     view_repo: "View source",
     view_case: "Case study",
     details_btn: "Details ↗",
@@ -216,6 +220,7 @@ export const I18N = {
     filter_clear: "Wyczyść filtry",
     filter_active: "aktywnych",
     visit_site: "Otwórz demo",
+    new_tab: "otwiera się w nowej karcie",
     view_repo: "Kod źródłowy",
     view_case: "Case study",
     details_btn: "Szczegóły ↗",

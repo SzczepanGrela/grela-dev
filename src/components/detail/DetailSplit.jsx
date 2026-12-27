@@ -2,6 +2,7 @@ import { useApp } from '../../context/AppContext';
 import { DETAILS } from '../../data/projectDetails';
 import { TAGS } from '../../data/portfolioData';
 import { DetailNotFound } from './DetailNotFound';
+import { DemoLink } from '../common/DemoLink';
 
 export function DetailSplit({ projectId }) {
   const { lang, t } = useApp();
@@ -17,7 +18,7 @@ export function DetailSplit({ projectId }) {
         <h1 tabIndex={-1}>{project.name}</h1>
         <p>{project.summary[lang]}</p>
         <div className="detail-actions">
-          {project.links.live && <a className="cv-cta primary" href={project.links.live}>{t('visit_site')}</a>}
+          <DemoLink project={project} className="cv-cta primary" />
           {project.links.repo && <a className="text-link" href={project.links.repo}>{t('view_repo')}</a>}
         </div>
       </header>

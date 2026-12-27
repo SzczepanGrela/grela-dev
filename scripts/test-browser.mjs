@@ -40,6 +40,26 @@ try {
       await projectCards.last().waitFor();
       assert.equal(await projectCards.count(), 3);
       assert.equal(await page.locator('a[href="#"], a[href$="@example.com"]').count(), 0);
+      assert.equal(await projectCards.locator('img.project-preview').count(), 3);
+      for (const preview of await projectCards.locator('img.project-preview').all()) {
+        await preview.scrollIntoViewIfNeeded();
+        const dimensions = await preview.evaluate(async image => {
+          await image.decode();
+          return [image.naturalWidth, image.naturalHeight];
+        });
+        assert.deepEqual(dimensions, [1280, 800]);
+      }
+
+      const demoUrl = 'https://movierag.grela.dev/';
+      await page.context().route(demoUrl, route => route.fulfill({ contentType: 'text/html', body: '<title>MovieRAG</title>' }));
+      const demoTab = page.context().waitForEvent('page');
+      await page.getByRole('link', { name: /Open demo MovieRAG/ }).click();
+      const openedDemo = await demoTab;
+      await openedDemo.waitForURL(demoUrl);
+      assert.ok(await openedDemo.evaluate(() => window.opener === null));
+      assert.equal(page.url(), `${url}/`);
+      await openedDemo.close();
+
       assert.equal(await page.locator('.cv-cursor-dot').count(), 0);
       const search = page.getByRole('searchbox', { name: 'Search projects' });
       assert.notEqual(await search.evaluate(element => getComputedStyle(element).cursor), 'none');
@@ -75,6 +95,7 @@ try {
         await page.getByRole('heading', { name: 'Mój wkład' }).waitFor();
         const demoLink = page.locator('main header').getByRole('link', { name: /Otwórz demo/ });
         assert.equal(await demoLink.getAttribute('href'), demo);
+        assert.equal(await demoLink.getAttribute('target'), '_blank');
         assert.ok(await demoLink.evaluate(element => element.getBoundingClientRect().bottom <= window.innerHeight));
         await assertFits(page);
         await page.getByRole('link', { name: 'Powrót do projektów' }).focus();
