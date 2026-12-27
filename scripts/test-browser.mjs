@@ -40,8 +40,18 @@ try {
       await projectCards.last().waitFor();
       assert.equal(await projectCards.count(), 3);
       assert.equal(await page.locator('a[href="#"], a[href$="@example.com"]').count(), 0);
+      assert.equal(await page.locator('.cv-cursor-dot').count(), 0);
+      const search = page.getByRole('searchbox', { name: 'Search projects' });
+      assert.notEqual(await search.evaluate(element => getComputedStyle(element).cursor), 'none');
+      await page.getByText('Filter by technology', { exact: true }).click();
+      await page.getByRole('checkbox', { name: 'Blazor' }).check();
+      assert.equal(await projectCards.count(), 1);
+      await page.getByRole('button', { name: 'Clear filters' }).click();
+      assert.equal(await projectCards.count(), 3);
+      await page.getByText('Filter by technology', { exact: true }).click();
       await assertFits(page);
 
+      await page.locator('.site-name').focus();
       await page.keyboard.press('Tab');
       const focus = await page.evaluate(() => {
         const element = document.activeElement;
@@ -58,7 +68,8 @@ try {
         ['netfilmx', 'NetFilmx', 'https://netfilmx.grela.dev/'],
         ['smakosz-web-app', 'Smakosz', 'https://smakosz.grela.dev/'],
       ]) {
-        await page.locator(`#work a[href="#project-${id}"]`).click();
+        await page.locator(`#work a[href="#project-${id}"]`).focus();
+        await page.keyboard.press('Enter');
         await page.getByRole('heading', { name: title, exact: true }).waitFor();
         await page.reload();
         await page.getByRole('heading', { name: 'Mój wkład' }).waitFor();
@@ -66,7 +77,9 @@ try {
         assert.equal(await demoLink.getAttribute('href'), demo);
         assert.ok(await demoLink.evaluate(element => element.getBoundingClientRect().bottom <= window.innerHeight));
         await assertFits(page);
-        await page.getByRole('button', { name: /Projekty/ }).click();
+        await page.getByRole('link', { name: 'Powrót do projektów' }).focus();
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => document.activeElement?.id === 'work-heading');
       }
 
       await page.goto(url + '/#project-smakosz-web-app');
@@ -75,10 +88,12 @@ try {
       await page.getByRole('button', { name: 'Switch language to English' }).click();
       await page.getByText('Engineering thesis and portfolio demo').waitFor();
       await page.locator('main header').getByRole('link', { name: /Open demo/ }).waitFor();
+      await page.getByRole('button', { name: 'Switch to light theme' }).click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
       await assertFits(page);
 
       await page.goto(url + '/#project-unknown');
-      await page.getByRole('heading', { name: /unknown/ }).waitFor();
+      await page.getByRole('heading', { name: 'Project not found' }).waitFor();
       assert.deepEqual(errors, []);
       console.log(browserType.name(), 'portfolio browser checks passed');
     } finally {

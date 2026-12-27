@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { AppProvider } from '../context/AppContext';
-import { ProjectMosaic } from '../components/sections/ProjectMosaic';
+import { ProjectList } from '../components/sections/ProjectList';
 
 function renderWithProvider(ui) {
   return render(<AppProvider>{ui}</AppProvider>);
@@ -11,7 +11,7 @@ function renderWithProvider(ui) {
 describe('Project filtering and faceted search', () => {
   it('renders the featured projects initially', () => {
     renderWithProvider(
-      <ProjectMosaic wrapWithSidebar={true} onOpenDetail={() => {}} />
+      <ProjectList />
     );
 
     expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
@@ -21,10 +21,10 @@ describe('Project filtering and faceted search', () => {
 
   it('filters projects by text query', () => {
     renderWithProvider(
-      <ProjectMosaic wrapWithSidebar={true} onOpenDetail={() => {}} />
+      <ProjectList />
     );
 
-    const input = screen.getByPlaceholderText(/Search projects, tags, technologies…/i);
+    const input = screen.getByPlaceholderText(/Search projects/i);
     fireEvent.change(input, { target: { value: 'NetFilmx' } });
 
     expect(screen.getByRole('heading', { name: /NetFilmx/i })).toBeInTheDocument();
@@ -39,10 +39,10 @@ describe('Project filtering and faceted search', () => {
 
   it('shows no results message when search query has no match', () => {
     renderWithProvider(
-      <ProjectMosaic wrapWithSidebar={true} onOpenDetail={() => {}} />
+      <ProjectList />
     );
 
-    const input = screen.getByPlaceholderText(/Search projects, tags, technologies…/i);
+    const input = screen.getByPlaceholderText(/Search projects/i);
     fireEvent.change(input, { target: { value: 'xyznonexistent123' } });
 
     expect(screen.getByText(/No projects match these filters./i)).toBeInTheDocument();

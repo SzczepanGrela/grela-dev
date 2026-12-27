@@ -8,7 +8,7 @@ Built with Vite, React 18, self-hosted typography (Inter Tight & JetBrains Mono)
 
 - **Static Production Site**: Pure static compilation via Vite, zero runtime Babel, zero CDN runtime dependencies.
 - **Bilingual (PL / EN)**: Interactive language toggle with layout stability and responsive text balancing.
-- **Theme Support**: High-contrast Dark and Light modes using modern OKLCH tokens and custom cursor tracking.
+- **Theme Support**: Dark and light modes using OKLCH tokens and native pointer behavior.
 - **Faceted Project Filter**: Real-time multi-dimensional project filtering by domain, language, framework, and tool with dynamic zero-result dimming.
 - **Interactive Deep Linking**: In-app hash routing (`#project-:id`) with fallback for invalid or missing project IDs.
 - **Accessible & Motion-Safe**: WCAG AA color contrast, visible focus rings (`:focus-visible`), and `@media (prefers-reduced-motion)` suppression.
