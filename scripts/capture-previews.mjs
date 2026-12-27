@@ -53,15 +53,18 @@ try {
           const placeholder = element.querySelector('canvas');
           if (placeholder && getComputedStyle(placeholder).opacity !== '0') return false;
           const source = element.style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
-          if (!source) return false;
+          if (!source || !getComputedStyle(element).backgroundImage.includes(source)) return false;
           const image = new Image();
           image.src = source;
-          try { await image.decode(); return true; } catch { return false; }
+          try { await image.decode(); return image.naturalWidth >= 640; } catch { return false; }
         }, config.background);
       }
 
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      const screenshot = await page.screenshot({ type: 'jpeg', quality: 84, animations: 'disabled', timeout: 15000 });
+      const screenshot = await page.screenshot({
+        type: 'jpeg', quality: 84, animations: 'disabled', timeout: 15000,
+        style: config.background ? `${config.background} canvas { visibility: hidden; }` : undefined,
+      });
       await writeFile(temp, screenshot);
       await rename(temp, file);
       console.log(`Captured ${project.id} (${screenshot.length} bytes)`);
