@@ -62,11 +62,12 @@ function DetailHero({ project, compact = false, onBack }) {
         marginTop: 28, maxWidth: 720,
         fontSize: 18, lineHeight: 1.55, color: "var(--fg-dim)",
       }}>{project.summary[lang]}</p>
+      <DetailLinks project={project} />
     </header>
   );
 }
 
-function DetailLinks({ project, vertical = false }) {
+function DetailLinks({ project }) {
   const { t } = useApp();
   const items = [
     project.links.live && project.links.live !== "#" ? { label: t("visit_site"), href: project.links.live, primary: true } : null,
@@ -76,7 +77,7 @@ function DetailLinks({ project, vertical = false }) {
   if (!items.length) return null;
 
   return (
-    <div style={{ display: "flex", flexDirection: vertical ? "column" : "row", gap: 8, flexWrap: "wrap" }}>
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {items.map((l, i) => (
         <a
           key={i}
@@ -92,7 +93,6 @@ function DetailLinks({ project, vertical = false }) {
             border: "1px solid " + (l.primary ? "var(--accent)" : "var(--border)"),
             padding: "10px 14px", borderRadius: 8, textDecoration: "none",
             display: "inline-flex", alignItems: "center", gap: 8,
-            justifyContent: vertical ? "space-between" : "flex-start",
           }}
         >
           {l.label} <span style={{ opacity: 0.7 }}>↗</span>
@@ -137,13 +137,6 @@ export function DetailSplit({ projectId, onBack }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
               {project.tags.map(id => <TagChip key={id} id={id} small />)}
             </div>
-          </div>
-          <div>
-            <div style={{
-              fontFamily: "var(--mono)", fontSize: 10, letterSpacing: "0.14em",
-              textTransform: "uppercase", color: "var(--fg-dim)", marginBottom: 10,
-            }}>Links</div>
-            <DetailLinks project={project} vertical />
           </div>
         </aside>
         <article className="case-study">

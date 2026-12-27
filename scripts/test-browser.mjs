@@ -38,7 +38,7 @@ try {
       await page.goto(url);
       const projectCards = page.locator('#work article');
       await projectCards.last().waitFor();
-      assert.equal(await projectCards.count(), 4);
+      assert.equal(await projectCards.count(), 3);
       assert.equal(await page.locator('a[href="#"], a[href$="@example.com"]').count(), 0);
       await assertFits(page);
 
@@ -53,18 +53,28 @@ try {
       await page.getByRole('button', { name: 'Przełącz język na polski' }).click();
       assert.equal(await page.locator('html').getAttribute('lang'), 'pl');
       await assertFits(page);
-      await projectCards.first().locator('a[href="#project-movie-rag"]').click();
-      await page.getByRole('heading', { name: 'MovieRAG', exact: true }).waitFor();
-      await page.reload();
-      await page.getByRole('heading', { name: 'Mój wkład' }).waitFor();
-      await assertFits(page);
+      for (const [id, title, demo] of [
+        ['movie-rag', 'MovieRAG', 'https://movierag.grela.dev/'],
+        ['netfilmx', 'NetFilmx', 'https://netfilmx.grela.dev/'],
+        ['smakosz-web-app', 'Smakosz', 'https://smakosz.grela.dev/'],
+      ]) {
+        await page.locator(`#work a[href="#project-${id}"]`).click();
+        await page.getByRole('heading', { name: title, exact: true }).waitFor();
+        await page.reload();
+        await page.getByRole('heading', { name: 'Mój wkład' }).waitFor();
+        const demoLink = page.locator('main header').getByRole('link', { name: /Otwórz demo/ });
+        assert.equal(await demoLink.getAttribute('href'), demo);
+        assert.ok(await demoLink.evaluate(element => element.getBoundingClientRect().bottom <= window.innerHeight));
+        await assertFits(page);
+        await page.getByRole('button', { name: /Projekty/ }).click();
+      }
+
       await page.goto(url + '/#project-smakosz-web-app');
-      await page.getByRole('heading', { name: 'Smakosz', exact: true }).waitFor();
       await page.getByText('Praca inżynierska i demo w portfolio').waitFor();
-      await page.locator('a[href="https://smakosz.grela.dev/"]').waitFor();
       await page.locator('a[href="https://github.com/SzczepanGrela/SmakoszWebApp"]').waitFor();
       await page.getByRole('button', { name: 'Switch language to English' }).click();
       await page.getByText('Engineering thesis and portfolio demo').waitFor();
+      await page.locator('main header').getByRole('link', { name: /Open demo/ }).waitFor();
       await assertFits(page);
 
       await page.goto(url + '/#project-unknown');

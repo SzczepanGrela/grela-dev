@@ -15,7 +15,6 @@ describe('Project filtering and faceted search', () => {
     );
 
     expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Tic-Tac-Toe AI/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /NetFilmx/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Smakosz' })).toBeInTheDocument();
   });

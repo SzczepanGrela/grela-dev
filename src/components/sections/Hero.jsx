@@ -42,9 +42,9 @@ export function Hero() {
         textWrap: "pretty",
       }}>
         {lang === "en" ? (
-          <>I build backend services in <strong>Python</strong> and <strong>C#</strong>. My projects include film search with pgvector, an AI lab for comparing game-playing agents and a video catalog with adaptive streaming.</>
+          <>I build backend services in <strong>Python</strong> and <strong>C#</strong>. Explore film search with pgvector, a restaurant catalog in Blazor and a video catalog with adaptive streaming.</>
         ) : (
-          <>Buduję usługi backendowe w <strong>Pythonie</strong> i <strong>C#</strong>. Moje projekty to między innymi wyszukiwarka filmów z pgvector, laboratorium do porównywania agentów grających i katalog z adaptacyjnym streamingiem.</>
+          <>Buduję usługi backendowe w <strong>Pythonie</strong> i <strong>C#</strong>. Zobacz wyszukiwarkę filmów z pgvector, katalog restauracji w Blazorze i katalog filmów z adaptacyjnym streamingiem.</>
         )}
       </p>
 
