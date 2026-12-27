@@ -96,7 +96,7 @@ export const PROJECTS = [
   {
     id: "netfilmx",
     name: "NetFilmx",
-    previewAlt: { en: "The NetFilmx homepage featuring Tears of Steel and the film catalogue", pl: "Strona główna NetFilmx z wyróżnionym filmem Tears of Steel i katalogiem" },
+    previewAlt: { en: "The NetFilmx homepage with a featured film and the film catalogue", pl: "Strona główna NetFilmx z wyróżnionym filmem i katalogiem" },
     year: "2026",
     status: "live",
     summary: {

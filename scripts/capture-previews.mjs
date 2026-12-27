@@ -52,7 +52,7 @@ try {
           if (!element) return false;
           const placeholder = element.querySelector('canvas');
           if (placeholder && getComputedStyle(placeholder).opacity !== '0') return false;
-          const source = getComputedStyle(element).backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+          const source = element.style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
           if (!source) return false;
           const image = new Image();
           image.src = source;
@@ -60,6 +60,7 @@ try {
         }, config.background);
       }
 
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const screenshot = await page.screenshot({ type: 'jpeg', quality: 84, animations: 'disabled', timeout: 15000 });
       await writeFile(temp, screenshot);
       await rename(temp, file);
