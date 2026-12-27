@@ -12,7 +12,8 @@ describe('App component', () => {
   it('renders landing page with hero, navigation, projects, and skills', () => {
     render(<App />);
 
-    expect(screen.getAllByText(/SZCZEPAN GRELA/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'Szczepan Grela' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Backend in Python and C#' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
   });
@@ -28,12 +29,12 @@ describe('App component', () => {
     fireEvent.click(plBtn);
 
     // Polish content should appear
-    expect(screen.getByText(/JUNIOR SOFTWARE ENGINEER · SZUKAM PRACY/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Backend w Pythonie i C#' })).toBeInTheDocument();
 
     // Switch back to English
     const enBtn = screen.getByRole('button', { name: /switch language to english/i });
     fireEvent.click(enBtn);
-    expect(screen.getByText(/OPEN TO ROLES/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Backend in Python and C#' })).toBeInTheDocument();
   });
 
   it('toggles theme between dark and light mode', () => {
@@ -63,14 +64,14 @@ describe('App component', () => {
 
     const matches = await screen.findAllByText(/My contribution/i);
     expect(matches.length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: /← work/i })).toBeInTheDocument();
+    const backLink = screen.getByRole('link', { name: 'Back to projects' });
+    expect(backLink).toHaveAttribute('href', '#work');
 
-    // Click back button
-    const backBtn = screen.getByRole('button', { name: /← work/i });
-    fireEvent.click(backBtn);
-
-    // Should return to home
-    expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
+    act(() => {
+      window.location.hash = '#work';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(screen.getByRole('heading', { name: 'Selected work' })).toHaveFocus();
   });
 
   it('renders 404 not-found view when navigating to an unknown project hash', async () => {
@@ -81,12 +82,7 @@ describe('App component', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
 
-    expect(await screen.findByText(/404 · Project not found/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /nonexistent-project/i })).toBeInTheDocument();
-
-    const returnBtn = screen.getByRole('button', { name: /← back to projects/i });
-    fireEvent.click(returnBtn);
-
-    expect(screen.getByRole('heading', { name: /MovieRAG/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Project not found' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to projects' })).toHaveAttribute('href', '#work');
   });
 });
